@@ -33,18 +33,31 @@ python scripts/analyze_project.py .
 ```
 
 #### Step 2: Generate Interview Questions
-Copy the JSON output from Step 1 and paste it into your AI Chat window along with the content of `prompts/generate_interview.prompt.md`.
+Run the generation script. It will automatically analyze the project and prompt the AI to generate a detailed interview guide.
 
-**Prompt Usage:**
-> "I have analyzed my project. Here is the summary: [PASTE JSON]. Please generate an interview guide using the following instructions: [PASTE PROMPT CONTENT]"
+**Run in Terminal:**
+```bash
+# Default (English, Current Directory)
+python scripts/generate_interview.py
+
+# Specify Path & Language (Chinese)
+python scripts/generate_interview.py "path/to/project" --lang cn
+```
+
+**New Feature: Project-Logic Binding**
+The generator now enforces a "Anti-Rote" rule.
+- **Old Style**: "Explain Spring Bean Lifecycle."
+- **New Style**: "In `OrderService`, how does `@PostConstruct` handle the initialization of the `PaymentClient`?"
 
 ### Advanced Usage
 
 #### Customizing Prompts
-You can modify the prompts in the `prompts/` directory to change the tone or focus of the questions. For example, edit `prompts/generate_interview.prompt.md` to add specific questions about your company's tech stack.
+You can modify `prompts/auto_interview.prompt.md` to adjust the generation rules.
+- **Anti-Rote Rule**: We explicitly forbid generic questions.
+- **Code-Free Answers**: We enforce answers that explain logic without leaking source code.
 
 #### Adding New Languages
-The analysis script (`scripts/analyze_project.py`) currently supports common languages. To add support for a new language, simply add its file extension and key configuration file (e.g., `mix.exs` for Elixir) to the script.
+The analysis script (`scripts/project_summary.py`) currently supports common languages. To add support for a new language, modify the `LANGUAGE_MAP` dictionary in the script.
 
 #### Using with Different Clients
 - **Cursor**: Use `@Skill` or `@Codebase` features to reference these files.
@@ -82,18 +95,31 @@ python scripts/analyze_project.py .
 ```
 
 #### 第二步：生成面试题
-复制第一步生成的 JSON 输出，并将其连同 `prompts/generate_interview.prompt.md` 的内容一起粘贴到你的 AI 聊天窗口中。
+运行生成脚本。它会自动分析项目，并提示 AI 生成详细的面试指南。
 
-**Prompt 使用方式:**
-> "我已经分析了我的项目。这是摘要信息：[粘贴 JSON]。请根据以下指令生成面试指南：[粘贴 PROMPT 内容]"
+**在终端运行:**
+```bash
+# 默认（英文，当前目录）
+python scripts/generate_interview.py
+
+# 指定路径和语言（中文）
+python scripts/generate_interview.py "项目路径" --lang cn
+```
+
+**新特性：项目逻辑绑定**
+生成器现在强制执行“反八股文”规则。
+- **旧风格**: "请解释 Spring Bean 生命周期。"
+- **新风格**: "在 `OrderService` 中，`@PostConstruct` 是如何处理 `PaymentClient` 的初始化依赖的？"
 
 ### 高级用法
 
 #### 自定义提示词
-你可以修改 `prompts/` 目录中的提示词，以更改问题的语气或侧重点。例如，编辑 `prompts/generate_interview.prompt.md` 以添加有关你公司特定技术栈的问题。
+你可以修改 `prompts/auto_interview.prompt.md` 来调整生成规则。
+- **反八股规则**: 我们明确禁止通用问题。
+- **无代码答案**: 我们强制要求答案解释逻辑，而不泄露源代码。
 
 #### 添加新语言支持
-分析脚本 (`scripts/analyze_project.py`) 目前支持常见语言。要添加对新语言的支持，只需将该语言的文件扩展名和关键配置文件（例如 Elixir 的 `mix.exs`）添加到脚本中即可。
+分析脚本 (`scripts/project_summary.py`) 目前支持常见语言。要添加对新语言的支持，请修改脚本中的 `LANGUAGE_MAP` 字典。
 
 #### 在不同客户端中使用
 - **Cursor**: 使用 `@Skill` 或 `@Codebase` 功能引用这些文件。

@@ -20,7 +20,7 @@
 - **Logic-Based Answers**: Provides detailed reference answers explaining the *logic* and *design trade-offs* without leaking source code.
 - **Direct AI Integration**: Seamlessly integrates with the IDE's AI (GPT-4/Claude) to generate the guide in one click.
 
-### � Installation & Usage
+### 📦 Installation & Usage
 
 1.  **Clone the Skill**:
     ```bash
@@ -62,7 +62,7 @@
 - **逻辑导向答案**: 提供详细的参考答案，重点解释架构设计与逻辑权衡，绝不直接贴源码。
 - **一键生成**: 与 IDE 内置 AI（如 GPT-4, Claude 3.5）无缝集成，一键生成完整面试题库。
 
-### � 安装与使用
+### 📦 安装与使用
 
 1.  **安装 Skill**:
     ```bash
