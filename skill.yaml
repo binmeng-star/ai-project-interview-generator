@@ -1,0 +1,65 @@
+name: ai-project-interview-generator
+version: 2.2.0
+description: A Universal AI Skill to analyze code repositories and generate comprehensive technical interview guides. Compatible with Cursor, Trae, and other LLM clients.
+author: Cursor Skill Engineer
+license: MIT
+repository: https://github.com/cursor-skills/ai-project-interview-generator
+keywords:
+  - interview-questions
+  - code-analysis
+  - system-design
+  - architecture-review
+  - hiring-automation
+  - cursor-skill
+  - trae-skill
+
+environment:
+  runtime: python >= 3.9
+  dependencies:
+    # Minimal dependencies for core logic
+    # - langchain (optional, for advanced usage)
+    # - openai (optional, if running LLM via script)
+
+inputs:
+  - name: repository_path
+    type: string
+    description: Local path or remote URL of the code repository
+    required: true
+  - name: focus_areas
+    type: list
+    description: Specific modules or files to focus on
+    required: false
+  - name: language
+    type: string
+    description: Output language for the interview questions (e.g., English, Chinese)
+    default: Chinese
+
+outputs:
+  - name: interview_guide
+    type: markdown
+    description: Comprehensive interview guide including architecture overview, questions, and answers.
+
+capabilities:
+  - name: project-type-identification
+    description: Automatically identifies if the project is a web app, CLI, library, microservice, etc.
+  - name: tech-stack-detection
+    description: Detects languages, frameworks, databases, and key libraries.
+  - name: architecture-analysis
+    description: Analyzes data flow, component interactions, and design patterns.
+  - name: core-module-extraction
+    description: Identifies the most critical business logic modules.
+  - name: business-process-mapping
+    description: Maps out key business workflows implemented in code.
+
+commands:
+  - name: generate-interview
+    description: One-step command to analyze project and generate complete interview guide
+    script: scripts/generate_interview.py
+    params:
+      - lang: [cn, en]
+  - name: analyze-only
+    description: Run project analysis without generating questions
+    script: scripts/project_summary.py
+  - name: review-architecture
+    description: Perform a comprehensive architecture review
+    script: scripts/project_summary.py # Reuses summary, then apply prompt
